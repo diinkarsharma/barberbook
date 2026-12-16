@@ -48,6 +48,9 @@ sequenceDiagram
 
 ## Quick start
 
+**Every command** (setup on a new Mac, tests, frontend dev, database, load test, troubleshooting) is in
+[docs/COMMANDS.md](docs/COMMANDS.md).
+
 Needs Docker with Compose (tested with Colima on macOS) and `openssl`.
 
 ```sh
@@ -229,7 +232,7 @@ backend/     Spring Boot app: one package per feature (auth, shop, schedule, slo
 frontend/    React + TypeScript (Vite); Dockerfile + nginx.conf for the production image
 load/        k6 script, seed/reset/cleanup SQL, run and summary scripts
 scripts/     init-env.sh
-docs/        STUDY_NOTES.md: every concept and interview question from building this
+docs/        COMMANDS.md (every command), STUDY_NOTES.md (concepts + interview questions), architecture.svg
 RESULTS.md   measured numbers only
 ```
 
