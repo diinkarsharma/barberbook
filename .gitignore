@@ -1,0 +1,22 @@
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Java / Maven
+backend/target/
+*.class
+*.log
+
+# Node / Vite
+frontend/node_modules/
+frontend/dist/
+
+# k6 raw outputs
+load/results/
+
+# IDE and OS
+.idea/
+*.iml
+.vscode/
+.DS_Store

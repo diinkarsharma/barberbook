@@ -1,0 +1,8 @@
+# Keep the build context small and never send local build output or secrets into the image build.
+target/
+*.log
+.idea/
+*.iml
+.vscode/
+.DS_Store
+.env

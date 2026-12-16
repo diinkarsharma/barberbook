@@ -1,0 +1,67 @@
+spring:
+  application:
+    name: barberbook
+
+  # Local runs read the repo-root .env file as properties.
+  # Real environment variables (Docker, Render) take precedence over it.
+  config:
+    import: "optional:file:../.env[.properties]"
+
+  datasource:
+    url: jdbc:postgresql://${POSTGRES_HOST:localhost}:${POSTGRES_PORT:5432}/${POSTGRES_DB:barberbook}
+    username: ${POSTGRES_USER:barberbook}
+    password: ${POSTGRES_PASSWORD:}
+
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      password: ${REDIS_PASSWORD:}
+      # Fail fast when Redis is down: a hold must not wait (default: 60 s) for a timer that's only a speed-up.
+      timeout: 500ms
+      connect-timeout: 500ms
+
+server:
+  address: ${SERVER_ADDRESS:127.0.0.1}
+  port: ${SERVER_PORT:8080}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      show-components: always
+      show-details: never
+      group:
+        # "Can this instance serve traffic?" Only the database decides: without Redis, holds still work
+        # (the sweeper expires them). /actuator/health still shows redis, for information.
+        # Docker and Render use /actuator/health/readiness (B19).
+        readiness:
+          include: readinessState, db
+
+barberbook:
+  holds:
+    ttl: 5m
+    waitlist-offer-ttl: 10m
+    max-active-per-customer: 2
+    sweep-interval: 30s
+  idempotency:
+    retention: 24h
+    in-progress-timeout: 1m
+  jwt:
+    # No default on purpose: the app refuses to start without a real secret.
+    secret: ${JWT_SECRET:}
+    issuer: barberbook
+    ttl: 1h
+  slots:
+    step: 15m
+  web:
+    # Comma-separated. Only these pages may open a WebSocket (browsers send an Origin header).
+    allowed-origins: ${WEB_ALLOWED_ORIGINS:http://localhost:5173,http://127.0.0.1:5173}

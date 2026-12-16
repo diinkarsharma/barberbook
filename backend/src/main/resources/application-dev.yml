@@ -1,0 +1,6 @@
+# Loaded only when the "dev" profile is active:
+#   ./mvnw spring-boot:run -Dspring-boot.run.profiles=dev
+barberbook:
+  seed:
+    # Shared password for all demo accounts. No default: set DEMO_PASSWORD in .env.
+    password: ${DEMO_PASSWORD:}
