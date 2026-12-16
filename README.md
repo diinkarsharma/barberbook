@@ -12,16 +12,7 @@ PostgreSQL 16, Redis 7.4, Flyway, React 19 + TypeScript (Vite), nginx, Docker Co
 
 ## Architecture
 
-```mermaid
-flowchart LR
-    B[Browser<br/>React SPA] -- "HTTP: /, /api/*, /ws" --> N[nginx<br/>static files + reverse proxy]
-    N -- "/api/v1/* (REST, JWT)" --> A[Spring Boot app]
-    N -- "/ws (STOMP over WebSocket)" --> A
-    A -- "JPA / JDBC<br/>exclusion constraint, advisory locks" --> P[(PostgreSQL 16)]
-    A -- "hold timers (TTL keys)" --> R[(Redis 7.4)]
-    R -. "keyevent: expired" .-> A
-    A -. "@Scheduled sweeper (30 s)" .-> P
-```
+![BarberBook architecture: browser, nginx, Spring Boot app, PostgreSQL and Redis](docs/architecture.svg)
 
 - **One origin.** nginx serves the built React files and forwards `/api/` and `/ws` to the app, so the browser
   never makes a cross-origin call and no CORS configuration is needed. In development the Vite dev server does the
